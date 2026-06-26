@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RCSIT - Advanced Learning Institute</title>
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- AOS (Animate On Scroll) CSS -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            lightBg: '#F8FAFC',
+                            lightCard: '#FFFFFF',
+                            lightBorder: '#E2E8F0',
+                            textDark: '#0F172A',
+                            accent: '#4F46E5',
+                            accentHover: '#4338CA',
+                            muted: '#64748B'
+                        }
+                    },
+                    keyframes: {
+                        slideUpFade: {
+                            '0%': { opacity: '0', transform: 'translateY(40px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' }
+                        }
+                    },
+                    animation: {
+                        cardEntrance: 'slideUpFade 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .hover-card-trigger {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .hover-card-trigger:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 20px 25px -5px rgba(15, 23, 42, 0.08), 0 10px 10px -5px rgba(15, 23, 42, 0.04);
+        }
+
+        /* Custom delayed utilities for staggered entrance */
+        .delay-100 {
+            animation-delay: 100ms;
+        }
+
+        .delay-200 {
+            animation-delay: 200ms;
+        }
+
+        .delay-300 {
+            animation-delay: 300ms;
+        }
+
+        .delay-400 {
+            animation-delay: 400ms;
+        }
+
+        .delay-500 {
+            animation-delay: 500ms;
+        }
+    </style>
+</head>
+
+<body class="bg-brand-lightBg text-brand-textDark font-sans antialiased overflow-x-hidden">
+
+    <!-- Navigation -->
+    <nav class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-brand-lightBorder">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <div class="flex items-center gap-3">
+                    <div
+                        class="h-10 w-10 rounded-xl bg-gradient-to-tr from-brand-accent to-purple-600 flex items-center justify-center font-bold text-white text-xl shadow-md shadow-brand-accent/20">
+                        R
+                    </div>
+                    <span
+                        class="text-xl font-extrabold tracking-tight bg-gradient-to-r from-brand-textDark to-brand-muted bg-clip-text text-transparent">RCSIT
+                        COMPUTE</span>
+                </div>
+                <div class="hidden md:flex items-center gap-6">
+                    <a href="#about"
+                        class="text-sm font-medium text-brand-muted hover:text-brand-textDark transition-colors">About</a>
+                    <a href="#courses"
+                        class="text-sm font-medium text-brand-muted hover:text-brand-textDark transition-colors">Courses</a>
+                    <a href="#faculty"
+                        class="text-sm font-medium text-brand-muted hover:text-brand-textDark transition-colors">Faculty</a>
+                    <a href="#reviews"
+                        class="text-sm font-medium text-brand-muted hover:text-brand-textDark transition-colors">Reviews</a>
+                    <a href="#gallery"
+                        class="text-sm font-medium text-brand-muted hover:text-brand-textDark transition-colors">Gallery</a>
+                    <a href="#contact"
+                        class="text-sm font-medium text-brand-muted hover:text-brand-textDark transition-colors">Contact</a>
+                    <button onclick="toggleModal(true)"
+                        class="px-5 py-2.5 rounded-xl bg-brand-accent text-sm font-semibold text-white hover:bg-brand-accentHover transition-all shadow-sm shadow-brand-accent/10">
+                        Enroll Now
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Showcase Section -->
+    <section class="relative min-h-[calc(100vh-5rem)] flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8">
+        <div class="absolute inset-0 pointer-events-none">
+            <div class="absolute top-1/4 left-1/4 w-96 h-96 bg-brand-accent/5 rounded-full blur-3xl"></div>
+            <div class="absolute bottom-1/4 right-1/4 w-96 h-96 bg-purple-500/5 rounded-full blur-3xl"></div>
+        </div>
+
+        <div class="relative z-10 max-w-5xl mx-auto text-center" data-aos="fade-up" data-aos-duration="1000">
+            <div
+                class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white border border-brand-lightBorder text-xs font-semibold text-brand-accent mb-6 uppercase tracking-wide shadow-sm">
+                <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span> ISO 9001:2015 Certified
+            </div>
+            <h1 class="text-4xl sm:text-6xl font-black tracking-tight text-brand-textDark mb-6 leading-tight">
+                Master the Digital Era with <br>
+                <span
+                    class="bg-gradient-to-r from-brand-accent via-purple-600 to-pink-600 bg-clip-text text-transparent">Professional
+                    IT Expertise</span>
+            </h1>
+            <p class="max-w-2xl mx-auto text-lg text-brand-muted mb-10">
+                Empowering students with industry-recognized technical frameworks. Advance from foundational computer
+                concepts to structural software architectures.
+            </p>
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4 mb-20">
+                <a href="#courses"
+                    class="w-full sm:w-auto px-8 py-4 rounded-xl bg-white border border-brand-lightBorder text-sm font-semibold text-brand-textDark hover:bg-gray-50 transition-all text-center shadow-sm">
+                    Explore Programs
+                </a>
+                <button onclick="toggleModal(true)"
+                    class="w-full sm:w-auto px-8 py-4 rounded-xl bg-brand-accent text-sm font-semibold text-white hover:bg-brand-accentHover transition-all text-center shadow-lg shadow-brand-accent/20">
+                    Secure Admission Now
+                </button>
+            </div>
+
+            <!-- Stats -->
+            <div id="stats-container"
+                class="grid grid-cols-2 md:grid-cols-4 gap-4 pt-10 border-t border-brand-lightBorder max-w-4xl mx-auto">
+                <div class="p-4 text-center">
+                    <p class="text-3xl sm:text-4xl font-extrabold text-brand-textDark"><span class="counter"
+                            data-target="15000">0</span>+</p>
+                    <p class="text-xs font-bold text-brand-muted uppercase tracking-wider mt-1">Alumni Global</p>
+                </div>
+                <div class="p-4 text-center">
+                    <p class="text-3xl sm:text-4xl font-extrabold text-brand-textDark"><span class="counter"
+                            data-target="98">0</span>%</p>
+                    <p class="text-xs font-bold text-brand-muted uppercase tracking-wider mt-1">Passing Grade</p>
+                </div>
+                <div class="p-4 text-center">
+                    <p class="text-3xl sm:text-4xl font-extrabold text-brand-textDark"><span class="counter"
+                            data-target="25">0</span>+</p>
+                    <p class="text-xs font-bold text-brand-muted uppercase tracking-wider mt-1">Expert Faculty</p>
+                </div>
+                <div class="p-4 text-center">
+                    <p class="text-3xl sm:text-4xl font-extrabold text-brand-textDark"><span class="counter"
+                            data-target="100">0</span>%</p>
+                    <p class="text-xs font-bold text-brand-muted uppercase tracking-wider mt-1">Lab Practical</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-24 px-4 sm:px-6 lg:px-8 border-t border-brand-lightBorder bg-white">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+                <div class="space-y-6" data-aos="fade-right" data-aos-duration="1000">
+                    <span class="text-xs font-bold text-brand-accent tracking-widest uppercase block">Legacy of
+                        Excellence</span>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-brand-textDark tracking-tight">
+                        Bridging Academic Foundations and Enterprise Technology
+                    </h2>
+                    <p class="text-brand-muted leading-relaxed">
+                        RCSIT has stood at the forefront of digital training for over a decade. Our curriculum
+                        is continually modernized to ensure our students graduate ready for modern industry
+                        requirements.
+                    </p>
+                    <div class="space-y-4">
+                        <div class="flex items-center gap-3">
+                            <span class="text-emerald-600 font-bold">✓</span>
+                            <p class="text-sm text-gray-700 font-semibold">Government Recognized Certifications (CCC,
+                                DCA, ADCA)</p>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <span class="text-emerald-600 font-bold">✓</span>
+                            <p class="text-sm text-gray-700 font-semibold">State-of-the-Art Computer Laboratories
+                                equipped with modern hardware</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="relative group" data-aos="fade-left" data-aos-duration="1000">
+                    <div
+                        class="relative bg-brand-lightBg border border-brand-lightBorder p-8 rounded-2xl h-64 flex flex-col justify-between overflow-hidden">
+                        <div class="text-brand-accent text-3xl font-bold">💻</div>
+                        <div>
+                            <h4 class="text-xl font-bold text-brand-textDark mb-2">Our Core Values</h4>
+                            <p class="text-brand-muted text-sm leading-relaxed">Providing high-density, high-quality,
+                                practical computer knowledge that updates dynamically with changing developer paradigms.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Courses Offered Section -->
+    <section id="courses" class="py-24 px-4 sm:px-6 lg:px-8 bg-brand-lightBg">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center max-w-3xl mx-auto mb-16" data-aos="fade-up" data-aos-duration="1000">
+                <span class="text-xs font-bold text-brand-accent tracking-widest uppercase block mb-3">Structured
+                    Curriculums</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-brand-textDark tracking-tight mb-4">Certified
+                    Dynamic Courses</h2>
+                <p class="text-brand-muted">Select foundational, intermediate, or advanced tracks to accelerate your
+                    digital literacy.</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8" data-aos="fade-up" data-aos-delay="200"
+                data-aos-duration="1000">
+                <!-- Course Card 1 -->
+                <div
+                    class="hover-card-trigger bg-white border border-brand-lightBorder rounded-2xl p-6 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-6">
+                            <span
+                                class="px-3 py-1 rounded-full bg-brand-accent/10 text-brand-accent text-xs font-bold uppercase">3
+                                Months</span>
+                            <span class="text-xs font-bold text-emerald-600">● Fundamental</span>
+                        </div>
+                        <h3 class="text-2xl font-bold text-brand-textDark mb-3">CCC</h3>
+                        <p class="text-xs font-bold text-brand-accent mb-3 uppercase tracking-wider">Course on Computer
+                            Concepts</p>
+                        <p class="text-sm text-brand-muted leading-relaxed mb-6">Essential ground-level certification
+                            mapping operating systems, web browsing architecture, and business tools office suites.</p>
+                    </div>
+                    <button onclick="toggleModal(true)"
+                        class="w-full py-2.5 rounded-xl bg-gray-100 hover:bg-brand-accent hover:text-white transition-all text-sm font-semibold text-brand-textDark">Enroll
+                        Now</button>
+                </div>
+
+                <!-- Course Card 2 -->
+                <div
+                    class="hover-card-trigger bg-white border border-brand-lightBorder rounded-2xl p-6 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-6">
+                            <span
+                                class="px-3 py-1 rounded-full bg-purple-100 text-purple-700 text-xs font-bold uppercase">6
+                                Months</span>
+                            <span class="text-xs font-bold text-amber-600">● Intermediate</span>
+                        </div>
+                        <h3 class="text-2xl font-bold text-brand-textDark mb-3">DCA</h3>
+                        <p class="text-xs font-bold text-purple-700 mb-3 uppercase tracking-wider">Diploma in Computer
+                            Applications</p>
+                        <p class="text-sm text-brand-muted leading-relaxed mb-6">Deep dive into database setups,
+                            graphics manipulation pipelines, basic computational logic structures, and automation
+                            tooling.</p>
+                    </div>
+                    <button onclick="toggleModal(true)"
+                        class="w-full py-2.5 rounded-xl bg-gray-100 hover:bg-brand-accent hover:text-white transition-all text-sm font-semibold text-brand-textDark">Enroll
+                        Now</button>
+                </div>
+
+                <!-- Course Card 3 -->
+                <div
+                    class="hover-card-trigger bg-white border border-brand-lightBorder rounded-2xl p-6 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-6">
+                            <span
+                                class="px-3 py-1 rounded-full bg-pink-100 text-pink-700 text-xs font-bold uppercase">12
+                                Months</span>
+                            <span class="text-xs font-bold text-rose-600">● Full-Stack Expert</span>
+                        </div>
+                        <h3 class="text-2xl font-bold text-brand-textDark mb-3">ADCA</h3>
+                        <p class="text-xs font-bold text-pink-700 mb-3 uppercase tracking-wider">Advance Diploma in
+                            Computer Applications</p>
+                        <p class="text-sm text-brand-muted leading-relaxed mb-6">Definitive architectural track mapping
+                            systems operations management, advanced financial ledger execution, and basic coding.</p>
+                    </div>
+                    <button onclick="toggleModal(true)"
+                        class="w-full py-2.5 rounded-xl bg-gray-100 hover:bg-brand-accent hover:text-white transition-all text-sm font-semibold text-brand-textDark">Enroll
+                        Now</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Faculty Roster Section -->
+    <section id="faculty" class="py-24 px-4 sm:px-6 lg:px-8 border-t border-brand-lightBorder bg-white">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center max-w-3xl mx-auto mb-16" data-aos="fade-up" data-aos-duration="1000">
+                <span class="text-xs font-bold text-brand-accent tracking-widest uppercase block mb-3">Elite
+                    Mentorship</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-brand-textDark tracking-tight mb-4">Meet Our
+                    Instructors</h2>
+                <p class="text-brand-muted">Learn directly from certified professionals carrying real enterprise
+                    engineering backgrounds.</p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8" data-aos="fade-right" data-aos-duration="1000">
+                <!-- Faculty Card 1 -->
+                <div class="bg-brand-lightBg border border-brand-lightBorder rounded-2xl p-6 hover-card-trigger">
+                    <div class="h-40 w-full rounded-xl bg-indigo-50 mb-4 flex items-center justify-center text-4xl">
+                        👨‍💻</div>
+                    <span class="text-xs font-bold text-brand-accent uppercase tracking-wider">Systems Architect</span>
+                    <h3 class="text-xl font-bold text-brand-textDark mt-1">Prof. Arvind Kumar</h3>
+                    <p class="text-sm text-brand-muted mt-2">Ex-Enterprise Engineer specializing in database systems
+                        orchestration and computational logic maps.</p>
+                </div>
+
+                <!-- Faculty Card 2 -->
+                <div class="bg-brand-lightBg border border-brand-lightBorder rounded-2xl p-6 hover-card-trigger">
+                    <div class="h-40 w-full rounded-xl bg-purple-50 mb-4 flex items-center justify-center text-4xl">
+                        👩‍💻</div>
+                    <span class="text-xs font-bold text-purple-700 uppercase tracking-wider">Frontend Lead</span>
+                    <h3 class="text-xl font-bold text-brand-textDark mt-1">Anjali Mehta</h3>
+                    <p class="text-sm text-brand-muted mt-2">8+ years mapping interactive layout structures, interface
+                        patterns, and design system frameworks.</p>
+                </div>
+
+                <!-- Faculty Card 3 -->
+                <div class="bg-brand-lightBg border border-brand-lightBorder rounded-2xl p-6 hover-card-trigger">
+                    <div class="h-40 w-full rounded-xl bg-emerald-50 mb-4 flex items-center justify-center text-4xl">
+                        👨‍💼</div>
+                    <span class="text-xs font-bold text-emerald-700 uppercase tracking-wider">Financial
+                        Computations</span>
+                    <h3 class="text-xl font-bold text-brand-textDark mt-1">Rajesh Sharma</h3>
+                    <p class="text-sm text-brand-muted mt-2">Certified corporate auditor teaching industry-grade
+                        automation and business analytics tools.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Student Reviews Section -->
+    <section id="reviews" class="py-24 px-4 sm:px-6 lg:px-8 border-t border-brand-lightBorder bg-brand-lightBg">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center max-w-3xl mx-auto mb-16" data-aos="fade-up" data-aos-duration="1000">
+                <span class="text-xs font-bold text-brand-accent tracking-widest uppercase block mb-3">Alumni
+                    Verification</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-brand-textDark tracking-tight mb-4">Student
+                    Testimonials</h2>
+                <p class="text-brand-muted">See how verified graduates leveraged our training paths to achieve career
+                    transformations.</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-8" data-aos="fade-left" data-aos-duration="1000">
+                <!-- Review 1 -->
+                <div
+                    class="p-8 rounded-2xl bg-white border border-brand-lightBorder flex flex-col justify-between hover-card-trigger">
+                    <div>
+                        <div class="text-amber-500 text-sm mb-4">★★★★★</div>
+                        <p class="text-gray-700 italic text-sm leading-relaxed mb-6">
+                            "The practical sessions at Nexus transformed my tech skills. The ADCA course structure was
+                            comprehensive and directly helped me land my modern technical executive role."
+                        </p>
+                    </div>
+                    <div class="flex items-center gap-4">
+                        <div
+                            class="h-10 w-10 rounded-full bg-gradient-to-tr from-brand-accent to-pink-500 flex items-center justify-center font-bold text-white text-xs">
+                            RS</div>
+                        <div>
+                            <h4 class="text-sm font-bold text-brand-textDark">Rohit Singh</h4>
+                            <p class="text-xs text-brand-muted">ADCA Graduate</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Review 2 -->
+                <div
+                    class="p-8 rounded-2xl bg-white border border-brand-lightBorder flex flex-col justify-between hover-card-trigger">
+                    <div>
+                        <div class="text-amber-500 text-sm mb-4">★★★★★</div>
+                        <p class="text-gray-700 italic text-sm leading-relaxed mb-6">
+                            "The DCA module was extremely precise. The lab facilities and infrastructure are open all
+                            day for self-paced assignments which is rare and helpful."
+                        </p>
+                    </div>
+                    <div class="flex items-center gap-4">
+                        <div
+                            class="h-10 w-10 rounded-full bg-gradient-to-tr from-emerald-500 to-brand-accent flex items-center justify-center font-bold text-white text-xs">
+                            KP</div>
+                        <div>
+                            <h4 class="text-sm font-bold text-brand-textDark">Kiran Preet</h4>
+                            <p class="text-xs text-brand-muted">DCA Graduate</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section (Re-styled to Asymmetric Bento Format mirroring gallery format.png) -->
+    <section id="gallery" class="py-24 px-4 sm:px-6 lg:px-8 border-t border-brand-lightBorder bg-[#0b0c0e]">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center max-w-3xl mx-auto mb-16" data-aos="fade-up" data-aos-duration="1000">
+                <span class="text-xs font-bold text-brand-accent tracking-widest uppercase block mb-3">Campus
+                    Life</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight mb-4">Our Training Facilities
+                </h2>
+                <p class="text-gray-400">Click on any module to explore our modern laboratory configurations, premium
+                    system networks, and dynamic workflows.</p>
+            </div>
+
+            <!-- Asymmetric Grid Structure derived from gallery format.png -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-5 auto-rows-[220px]">
+
+                <!-- Card 1 (Tall Vertical - Left Side) -->
+                <div class="opacity-0 animate-cardEntrance md:row-span-2 overflow-hidden rounded-[24px] cursor-pointer group relative shadow-lg bg-neutral-900"
+                    onclick="openLightbox('https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&w=1200&q=80', 'Advanced Technical Laboratory')">
+                    <img src="https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&w=600&q=80"
+                        alt="Lab Infrastructure"
+                        class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                    <div
+                        class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent flex flex-col justify-end p-8">
+                        <h3 class="text-3xl font-bold text-white leading-tight">Advanced<br><span
+                                class="text-gray-300 font-normal text-xl">for you!</span></h3>
+                    </div>
+                </div>
+
+                <!-- Card 2 (Wide Horizontal - Top Right) -->
+                <div class="opacity-0 animate-cardEntrance delay-100 md:col-span-2 overflow-hidden rounded-[24px] cursor-pointer group relative shadow-lg bg-neutral-900"
+                    onclick="openLightbox('https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=1200&q=80', 'Collaborative Group Study Sessions')">
+                    <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=800&q=80"
+                        alt="Students Collaboration"
+                        class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                    <div
+                        class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent flex flex-col justify-end p-8">
+                        <p class="text-xs font-bold tracking-widest text-gray-400 uppercase mb-1">NEXUS LABS</p>
+                        <h3 class="text-4xl font-black text-white">+15k</h3>
+                        <p class="text-sm text-gray-300 mt-1">Alumni global tech community networks</p>
+                    </div>
+                </div>
+
+                <!-- Card 3 (Medium Box - Middle Row Centre) -->
+                <div class="opacity-0 animate-cardEntrance delay-200 overflow-hidden rounded-[24px] cursor-pointer group relative shadow-lg bg-neutral-900"
+                    onclick="openLightbox('https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=1200&q=80', 'Interactive Computational Coding Class')">
+                    <img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=600&q=80"
+                        alt="Coding Class"
+                        class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                    <div
+                        class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent flex flex-col justify-end p-6 text-center">
+                        <h3 class="text-xl font-bold text-white">AI Compute</h3>
+                    </div>
+                </div>
+
+                <!-- Card 4 (Medium Box - Middle Row Right) -->
+                <div class="opacity-0 animate-cardEntrance delay-300 overflow-hidden rounded-[24px] cursor-pointer group relative shadow-lg bg-neutral-900"
+                    onclick="openLightbox('https://images.unsplash.com/photo-1515378791036-0648a3ef77b2?auto=format&fit=crop&w=1200&q=80', 'Individual Practice Terminals')">
+                    <img src="https://images.unsplash.com/photo-1515378791036-0648a3ef77b2?auto=format&fit=crop&w=600&q=80"
+                        alt="Individual Systems Practice"
+                        class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                    <div
+                        class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent flex flex-col justify-end p-6 text-center">
+                        <h3 class="text-xl font-bold text-white">Easy learn</h3>
+                    </div>
+                </div>
+
+                <!-- Card 5 (Long Lower Left / Standard Span) -->
+                <div class="opacity-0 animate-cardEntrance delay-400 overflow-hidden rounded-[24px] cursor-pointer group relative shadow-lg bg-neutral-900"
+                    onclick="openLightbox('https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=1200&q=80', 'Peer Programming and Discussion Areas')">
+                    <img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=600&q=80"
+                        alt="Discussion Forums"
+                        class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                    <div
+                        class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent flex flex-col justify-end p-6">
+                        <p class="text-[10px] font-bold tracking-widest text-gray-400 uppercase mb-1">PROGRAM MODES</p>
+                        <h3 class="text-xl font-bold text-white">Full-Stack</h3>
+                    </div>
+                </div>
+
+                <!-- Card 6 (Wide Lower Right - Spans remaining area) -->
+                <div class="opacity-0 animate-cardEntrance delay-500 md:col-span-2 overflow-hidden rounded-[24px] cursor-pointer group relative shadow-lg bg-neutral-900"
+                    onclick="openLightbox('https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1200&q=80', 'Digital Resource Center')">
+                    <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=800&q=80"
+                        alt="Digital Systems Testing"
+                        class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                    <div
+                        class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent flex flex-col justify-end p-8">
+                        <h3 class="text-2xl font-bold text-white">Invested Infrastructures <br><span
+                                class="text-brand-accent font-extrabold text-3xl">$5.9m</span></h3>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Info Section -->
+    <section id="contact" class="py-24 px-4 sm:px-6 lg:px-8 border-t border-brand-lightBorder bg-brand-lightBg">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center max-w-3xl mx-auto mb-16" data-aos="fade-up" data-aos-duration="1000">
+                <span class="text-xs font-bold text-brand-accent tracking-widest uppercase block mb-3">Connect With
+                    Us</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-brand-textDark tracking-tight mb-4">Location & Help
+                    Desk Information</h2>
+                <p class="text-brand-muted">Have inquiries regarding schedules, structural syllabus paths, or exam
+                    modules? Contact our administrative desk.</p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8" data-aos="fade-up" data-aos-duration="1000">
+                <!-- Info block 1 -->
+                <div
+                    class="bg-white border border-brand-lightBorder rounded-2xl p-8 flex flex-col items-center text-center shadow-sm">
+                    <div
+                        class="h-12 w-12 rounded-xl bg-indigo-50 text-brand-accent flex items-center justify-center font-bold text-xl mb-4">
+                        📍</div>
+                    <h3 class="text-lg font-bold text-brand-textDark mb-2">Campus Location</h3>
+                    <p class="text-sm text-brand-muted leading-relaxed">104, Tech Plaza, Institutional Area, Phase-3,
+                        New Delhi, India</p>
+                </div>
+
+                <!-- Info block 2 -->
+                <div
+                    class="bg-white border border-brand-lightBorder rounded-2xl p-8 flex flex-col items-center text-center shadow-sm">
+                    <div
+                        class="h-12 w-12 rounded-xl bg-purple-50 text-purple-600 flex items-center justify-center font-bold text-xl mb-4">
+                        📞</div>
+                    <h3 class="text-lg font-bold text-brand-textDark mb-2">Admissions Hotline</h3>
+                    <p class="text-sm text-brand-muted leading-relaxed mt-1">Primary: +91 98765 43210</p>
+                    <p class="text-sm text-brand-muted leading-relaxed">Support Desk: +91 11 2345 6789</p>
+                </div>
+
+                <!-- Info block 3 -->
+                <div
+                    class="bg-white border border-brand-lightBorder rounded-2xl p-8 flex flex-col items-center text-center shadow-sm">
+                    <div
+                        class="h-12 w-12 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center font-bold text-xl mb-4">
+                        ✉️</div>
+                    <h3 class="text-lg font-bold text-brand-textDark mb-2">Electronic Support</h3>
+                    <p class="text-sm text-brand-muted leading-relaxed mt-1">admissions@nexuscompute.edu</p>
+                    <p class="text-sm text-brand-muted leading-relaxed">helpdesk@nexuscompute.edu</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer Area -->
+    <footer class="bg-white border-t border-brand-lightBorder py-12 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
+            <span class="text-sm font-bold tracking-wider text-brand-textDark">RCSIT</span>
+            <p class="text-xs text-brand-muted">&copy; 2026 RCSIT. All structural rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Admissions Slide-In Modal -->
+    <div id="enrollmentModal" class="fixed inset-0 z-50 hidden">
+        <div onclick="toggleModal(false)" class="absolute inset-0 bg-slate-900/40 backdrop-blur-sm"></div>
+        <div
+            class="absolute inset-y-0 right-0 w-full sm:max-w-md bg-white border-l border-brand-lightBorder p-8 flex flex-col justify-between shadow-2xl">
+            <div>
+                <div class="flex items-center justify-between mb-8">
+                    <h3 class="text-xl font-bold text-brand-textDark">Apply for Enrollment</h3>
+                    <button onclick="toggleModal(false)"
+                        class="text-brand-muted hover:text-brand-textDark font-bold">✕</button>
+                </div>
+                <form id="enrollmentForm" onsubmit="handleFormSubmit(event)" class="space-y-5">
+                    <div>
+                        <label class="block text-xs font-bold uppercase text-brand-muted mb-2">Name</label>
+                        <input type="text" required
+                            class="w-full bg-brand-lightBg border border-brand-lightBorder rounded-xl px-4 py-3 text-sm text-brand-textDark focus:outline-none focus:border-brand-accent">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold uppercase text-brand-muted mb-2">Email</label>
+                        <input type="email" required
+                            class="w-full bg-brand-lightBg border border-brand-lightBorder rounded-xl px-4 py-3 text-sm text-brand-textDark focus:outline-none focus:border-brand-accent">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold uppercase text-brand-muted mb-2">Target Course</label>
+                        <select required
+                            class="w-full bg-brand-lightBg border border-brand-lightBorder rounded-xl px-4 py-3 text-sm text-brand-textDark focus:outline-none focus:border-brand-accent">
+                            <option value="ccc">CCC (Course on Computer Concepts)</option>
+                            <option value="dca">DCA (Diploma in Computer Applications)</option>
+                            <option value="adca">ADCA (Advance Diploma)</option>
+                        </select>
+                    </div>
+                    <button type="submit"
+                        class="w-full py-4 rounded-xl bg-brand-accent text-sm font-semibold text-white hover:bg-brand-accentHover transition-all mt-4 shadow-md shadow-brand-accent/10">
+                        Submit Application
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Gallery Lightbox Modal Overlay -->
+    <div id="galleryLightbox"
+        class="fixed inset-0 z-50 pointer-events-none opacity-0 invisible transition-all duration-300 ease-out flex flex-col items-center justify-center p-4">
+        <!-- Backdrop Layer -->
+        <div onclick="closeLightbox()" class="absolute inset-0 bg-slate-900/80 backdrop-blur-md cursor-pointer"></div>
+
+        <!-- Content Container (Handles Scale Animation) -->
+        <div id="lightboxContent"
+            class="relative max-w-4xl w-full flex flex-col items-center z-10 scale-95 transition-transform duration-300 ease-out">
+            <button onclick="closeLightbox()"
+                class="absolute -top-12 right-0 text-white hover:text-gray-300 text-xl font-bold bg-white/10 h-10 w-10 rounded-full flex items-center justify-center transition-colors">✕</button>
+            <img id="lightboxTargetImage" src="" alt="Enlarged Campus View"
+                class="w-full max-h-[75vh] object-contain rounded-xl border border-white/10 shadow-2xl">
+            <p id="lightboxCaption"
+                class="mt-4 text-sm font-medium text-white tracking-wide bg-slate-900/60 px-4 py-2 rounded-full border border-white/5">
+            </p>
+        </div>
+    </div>
+
+    <!-- AOS (Animate On Scroll) JS Library -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        // Start Animations
+        AOS.init({
+            once: true
+        });
+
+        // Admissions Modal Controls
+        function toggleModal(open) {
+            const modal = document.getElementById('enrollmentModal');
+            if (open) {
+                modal.classList.remove('hidden');
+            } else {
+                modal.classList.add('hidden');
+            }
+        }
+
+        function handleFormSubmit(e) {
+            e.preventDefault();
+            alert('Application submitted successfully!');
+            toggleModal(false);
+            document.getElementById('enrollmentForm').reset();
+        }
+
+        // Gallery Lightbox Transition Engine
+        function openLightbox(imageUrl, captionText) {
+            const lightbox = document.getElementById('galleryLightbox');
+            const content = document.getElementById('lightboxContent');
+
+            document.getElementById('lightboxTargetImage').src = imageUrl;
+            document.getElementById('lightboxCaption').innerText = captionText;
+
+            // Trigger animation state modifications
+            lightbox.classList.remove('invisible', 'opacity-0', 'pointer-events-none');
+            content.classList.remove('scale-95');
+            content.classList.add('scale-100');
+
+            document.body.classList.add('overflow-hidden');
+        }
+
+        function closeLightbox() {
+            const lightbox = document.getElementById('galleryLightbox');
+            const content = document.getElementById('lightboxContent');
+
+            lightbox.classList.add('invisible', 'opacity-0', 'pointer-events-none');
+            content.classList.remove('scale-100');
+            content.classList.add('scale-95');
+
+            document.body.classList.remove('overflow-hidden');
+        }
+
+        // Live Counter Engine
+        window.addEventListener('DOMContentLoaded', () => {
+            const counters = document.querySelectorAll('.counter');
+            const duration = 2000;
+
+            counters.forEach(counter => {
+                const target = parseInt(counter.getAttribute('data-target'), 10);
+                const startTime = performance.now();
+
+                function updateCount(currentTime) {
+                    const elapsedTime = currentTime - startTime;
+                    const progress = Math.min(elapsedTime / duration, 1);
+
+                    const easeProgress = progress * (2 - progress);
+                    const currentCount = Math.floor(easeProgress * target);
+
+                    if (currentCount >= 1000) {
+                        counter.innerText = (currentCount / 1000).toFixed(1).replace('.0', '') + 'k';
+                    } else {
+                        counter.innerText = currentCount;
+                    }
+
+                    if (progress < 1) {
+                        requestAnimationFrame(updateCount);
+                    } else {
+                        if (target >= 1000) {
+                            counter.innerText = (target / 1000).toFixed(0) + 'k';
+                        } else {
+                            counter.innerText = target;
+                        }
+                    }
+                }
+                requestAnimationFrame(updateCount);
+            });
+        });
+    </script>
+</body>
+
+</html>
